@@ -69,15 +69,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 .ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
 .mbtn{display:none}
 /* menú móvil estilo Angeles */
-.mnav{position:fixed;inset:0;z-index:79;background:var(--glass);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);display:flex;flex-direction:column;justify-content:center;padding:110px 8% 2rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.mnav.open{opacity:1;visibility:visible}
+.scrim{position:fixed;inset:0;z-index:78;background:rgba(10,7,4,.35);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}.scrim.open{opacity:1;visibility:visible}
+.mnav{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,86vw);z-index:79;border-radius:26px;background:color-mix(in srgb,var(--bg) 58%,transparent);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);border:1px solid color-mix(in srgb,#fff 35%,transparent);box-shadow:0 30px 80px -30px rgba(20,12,4,.55),inset 0 1px 0 rgba(255,255,255,.35);display:flex;flex-direction:column;padding:88px 1.6rem 1.4rem;transform:translateX(calc(100% + 20px));transition:transform .6s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+:root[data-ap=dark] .mnav{border-color:rgba(255,255,255,.1);box-shadow:0 30px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.mnav.open{transform:none}
 .mnav ol{list-style:none}
-.mnav li{border-bottom:1px solid var(--line);overflow:hidden}
-.mnav a{display:flex;align-items:baseline;gap:1rem;padding:.75rem 0;font-family:var(--serif);font-size:clamp(2rem,8vw,2.6rem);transform:translateY(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.mnav a small{font-family:var(--sans);font-size:.75rem;color:var(--brand);letter-spacing:.1em}
-.mnav.open a{transform:none}
-.mnav li:nth-child(2) a{transition-delay:.05s}.mnav li:nth-child(3) a{transition-delay:.1s}.mnav li:nth-child(4) a{transition-delay:.15s}.mnav li:nth-child(5) a{transition-delay:.2s}.mnav li:nth-child(6) a{transition-delay:.25s}.mnav li:nth-child(7) a{transition-delay:.3s}
-.mnav .btn{margin-top:2rem;align-self:flex-start}
+.mnav li{border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
+.mnav ol a{display:flex;align-items:baseline;gap:.9rem;padding:.7rem 0;font-family:var(--serif);font-size:1.75rem;transform:translateX(30px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.mnav ol a small{font-family:var(--sans);font-size:.72rem;color:var(--brand);letter-spacing:.1em}
+.mnav.open ol a{transform:none;opacity:1}
+.mnav.open ol li:nth-child(1) a{transition-delay:.12s}.mnav.open ol li:nth-child(2) a{transition-delay:.17s}.mnav.open ol li:nth-child(3) a{transition-delay:0.22s}.mnav.open ol li:nth-child(4) a{transition-delay:0.27s}.mnav.open ol li:nth-child(5) a{transition-delay:0.32s}.mnav.open ol li:nth-child(6) a{transition-delay:0.37s}.mnav.open ol li:nth-child(7) a{transition-delay:0.42s}
+.mnav .btn{margin-top:1.6rem;justify-content:center}
 .mnav .mi{margin-top:1.4rem;font-size:.85rem;color:var(--soft)}
 @media(max-width:1000px){.links,.act .btn{display:none}.mbtn{display:grid}.brand .wm{width:128px}}
 </style>
@@ -99,7 +101,8 @@ a,button{-webkit-tap-highlight-color:transparent}
     </div>
   </nav>
 </header>
-<div class="mnav" id="mnav">
+<div class="scrim" id="scrim"></div>
+<div class="mnav" id="mnav" role="dialog" aria-label="Menú">
   <ol>
     <li><a href="#quien"><small>01</small>Quién soy</a></li>
     <li><a href="#servicios"><small>02</small>Servicios</a></li>
@@ -504,8 +507,8 @@ details p{color:var(--soft);margin-top:.8rem;max-width:62ch}
 .vq{display:inline-flex;align-items:center;gap:.5rem;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:inherit;opacity:.85;transition:opacity .3s}.vq:hover{opacity:1}
 .vq img{width:22px;height:22px;object-fit:contain}
 footer .vq img,.vq-m img{filter:invert(1) brightness(1.6)}
-.vq-m{margin-top:1.4rem;color:var(--soft)}:root[data-ap=light] .vq-m img{filter:none}
-.vq-f{position:fixed;left:50%;bottom:16px;z-index:65;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--paper);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;box-shadow:0 14px 30px -18px rgba(0,0,0,.4);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.vq-m{margin-top:auto;align-self:center;padding:.55rem 1rem;border-radius:999px;background:color-mix(in srgb,var(--paper) 45%,transparent);border:1px solid color-mix(in srgb,#fff 30%,transparent);color:var(--soft)}:root[data-ap=light] .vq-m img{filter:none}
+.vq-f{position:fixed;left:50%;bottom:16px;z-index:65;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);color:var(--ink);border:1px solid color-mix(in srgb,#fff 35%,transparent);border-radius:999px;padding:.55rem 1rem;box-shadow:0 14px 30px -18px rgba(0,0,0,.4);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .vq-f.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}:root[data-ap=dark] .vq-f img{filter:invert(1) brightness(1.6)}
 .fab{position:fixed;right:1rem;bottom:1rem;z-index:70;display:flex;align-items:center;gap:.7rem;opacity:0;transform:translateY(24px) scale(.9);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .fab.show{opacity:1;transform:none}
@@ -606,7 +609,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!sa
 document.getElementById('theme').addEventListener('click',()=>{saved=isDark()?'light':'dark';try{localStorage.setItem('ap-theme',saved)}catch(e){}apply(saved)});
 // menú móvil
 const mn=document.getElementById('mnav'),mb=document.getElementById('mbtn'),mp=document.getElementById('mpath');
-const tog=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mp.setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 8h16M4 16h16');document.body.style.overflow=o?'hidden':''};
+const scr=document.getElementById('scrim');scr.addEventListener('click',()=>tog(false));const tog=o=>{mn.classList.toggle('open',o);scr.classList.toggle('open',o);document.getElementById('fab').classList.toggle('hide',o);mb.setAttribute('aria-expanded',o);mp.setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 8h16M4 16h16');document.body.style.overflow=o?'hidden':''};
 mb.addEventListener('click',()=>tog(!mn.classList.contains('open')));
 mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tog(false)));
 // header, parallax, fab
