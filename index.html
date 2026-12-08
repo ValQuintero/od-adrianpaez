@@ -189,7 +189,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pol{position:absolute;right:-6%;bottom:-1rem;width:42%;background:var(--paper);padding:.55rem .55rem .9rem;border-radius:6px;box-shadow:0 24px 50px -24px rgba(30,20,10,.5);transform:rotate(4deg);margin:0;z-index:2}
 .pol img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%;border-radius:3px}
 .pol figcaption{font-family:var(--serif);font-style:italic;font-size:.95rem;text-align:center;margin-top:.5rem;color:var(--soft)}
-@media(max-width:900px){.pol{right:-2%;width:44%}.ph figcaption{right:46%}}
+@media(max-width:900px){.phw{padding-bottom:0}.pol{position:relative;right:auto;bottom:auto;width:100%;margin:1rem 0 0;padding:0;transform:none;border-radius:var(--r);overflow:hidden;box-shadow:none;background:none}.pol img{aspect-ratio:4/3.4;border-radius:var(--r);object-position:50% 88%}.pol figcaption{position:absolute;left:.8rem;bottom:.8rem;margin:0;background:var(--paper);color:var(--ink);border-radius:999px;padding:.35rem .85rem;font-family:var(--sans);font-style:normal;font-size:.8rem}}
 .ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .ph.in img{transform:scale(1)}
@@ -573,9 +573,12 @@ rg.querySelectorAll('video').forEach(v=>vo.observe(v));
 const vw=document.getElementById('vw'),vv=document.getElementById('vvid'),vt=document.getElementById('vt'),vl=document.getElementById('vlink'),vd=document.getElementById('vdots');let cur=0,lastF=null;
 vd.innerHTML=reels.map(()=>'<i></i>').join('');
 const show=i=>{cur=(i+reels.length)%reels.length;const [id,f,t]=reels[cur];vv.poster=`vid/${f}.webp`;vv.src=`vid/${f}-full.mp4`;vt.textContent=t;vl.href=`https://www.instagram.com/reel/${id}/`;[...vd.children].forEach((d,j)=>d.classList.toggle('on',j===cur));vv.play().catch(()=>{})};
-const openV=i=>{lastF=document.activeElement;vw.classList.add('open');document.body.style.overflow='hidden';show(i);document.getElementById('vx').focus()};
-const closeV=()=>{vw.classList.remove('open');vv.pause();vv.removeAttribute('src');vv.load();document.body.style.overflow='';lastF&&lastF.focus()};
+let pushed=false;
+const openV=i=>{lastF=document.activeElement;vw.classList.add('open');document.body.style.overflow='hidden';show(i);document.getElementById('vx').focus();if(!pushed){history.pushState({reel:1},'');pushed=true}};
+const closeUI=()=>{vw.classList.remove('open');vv.pause();vv.removeAttribute('src');vv.load();document.body.style.overflow='';lastF&&lastF.focus()};
 rg.addEventListener('click',e=>{const a=e.target.closest('.rc');if(!a)return;e.preventDefault();e.stopPropagation();openV(+a.dataset.i)});
+const closeV=()=>{if(pushed){history.back()}else closeUI()};
+addEventListener('popstate',()=>{if(pushed){pushed=false;if(vw.classList.contains('open'))closeUI()}});
 document.getElementById('vx').onclick=closeV;document.getElementById('vp').onclick=()=>show(cur-1);document.getElementById('vn').onclick=()=>show(cur+1);
 vw.addEventListener('click',e=>{if(e.target===vw)closeV()});
 addEventListener('keydown',e=>{if(!vw.classList.contains('open'))return;if(e.key==='Escape')closeV();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
