@@ -144,13 +144,32 @@ a,button{-webkit-tap-highlight-color:transparent}
 .c1{left:0;top:30%}.c2{right:0;top:56%;animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-8px)}}
 .bigname{font-family:var(--serif);font-style:italic;font-size:clamp(5rem,19vw,17rem);line-height:.8;white-space:nowrap;text-align:center;color:color-mix(in srgb,var(--brand) 9%,transparent);margin:.1em 0 0;pointer-events:none;user-select:none;position:relative;z-index:0;transform:translateX(var(--nx,0px));overflow:hidden}
+.seal{position:absolute;z-index:4;right:2%;top:6%;width:118px;height:118px;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--brand);display:grid;place-items:center}
+.seal>svg:first-child{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.seal text{font:600 8.6px var(--sans);letter-spacing:.3em;fill:currentColor}
+.seal .si{width:40px;height:36px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vlab{display:none}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);position:relative;background:var(--bg)}
 .facts div{padding:1.4rem 1rem 1.4rem 0}.facts b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-right:.6rem;vertical-align:middle}
 .facts b{font-family:var(--serif);font-weight:500;font-size:1.4rem;display:block}
 .facts span{font-size:.85rem;color:var(--soft)}
-@media(max-width:900px){.hg{grid-template-columns:1fr;gap:0}.hero h1{font-size:clamp(2.6rem,11vw,3.4rem)}.hc{margin-bottom:2rem}.hc .btn{flex:1 1 100%;justify-content:center}
-.stage{height:auto;min-height:0;padding-top:1rem}.stage picture{width:min(330px,78%)}.arch{width:min(380px,100%);top:4%}.trace{width:min(380px,96%);top:2%}
-.chip{font-size:.72rem;padding:.55rem .75rem}.chip b{font-size:.98rem}.c1{left:0;top:44%}.c2{right:0;top:68%}
+@media(max-width:900px){.hero{padding-top:84px}.hg{grid-template-columns:1fr;gap:0}
+.hg>.stage{order:-1}
+.stage{height:min(64svh,560px);min-height:380px;margin:0 -4vw;padding:0;align-items:flex-end}
+.stage::before{content:"";position:absolute;left:7%;right:7%;top:3%;bottom:22%;border-radius:999px 999px 0 0;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);border-bottom:0;pointer-events:none}
+.arch{width:118%;top:-6%}
+.trace{width:96%;top:10%;opacity:.13}
+.stage picture{width:auto;height:100%;max-width:92%;display:flex;align-items:flex-end;justify-content:center}
+.doc{width:auto;height:100%;max-height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 97%);mask-image:linear-gradient(180deg,#000 62%,transparent 97%)}
+.chip{display:none}
+.seal{width:92px;height:92px;right:4vw;top:auto;bottom:24%}.seal .si{width:30px;height:27px}
+.vlab{display:block;position:absolute;left:4vw;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--brand);letter-spacing:.02em;z-index:3}
+.hg>div:not(.stage){position:relative;z-index:3;margin-top:-4.5rem}
+.hero .kicker{display:none}
+.hero h1{font-size:clamp(2.5rem,10.6vw,3.2rem);margin:0 0 1rem}
+.hsig{margin-bottom:.9rem}.hero .lead{font-size:1rem;margin-bottom:1.4rem}
+.hc{margin-bottom:1.6rem;gap:.6rem}.hc .btn{flex:1 1 100%;justify-content:center}
 .facts{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem 0 1.4rem;border:0;scrollbar-width:none}.facts::-webkit-scrollbar{display:none}
 .facts div{flex:0 0 72%;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}.facts b{font-size:1.2rem}}
 </style>
@@ -169,6 +188,8 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="stage">
       <div class="arch"></div>
       <svg class="trace" viewBox="27 51 253 226" aria-hidden="true"><path d="M226.1 269.1C234.0 264.1 241.8 250.6 248.0 231.4C251.8 219.4 251.9 216.3 248.4 215.4C247.0 215.0 245.4 215.2 244.9 215.7C244.4 216.2 242.9 220.5 241.5 225.2C235.0 247.5 224.8 264.0 217.3 264.0C215.8 264.0 213.6 262.8 211.8 260.8C209.3 258.1 175.0 191.5 175.0 189.3C175.0 188.8 180.5 188.7 187.2 188.8C216.8 189.7 236.9 183.1 252.6 167.5C259.5 160.7 261.5 158.0 265.8 149.0C272.3 135.7 275.0 124.7 275.0 111.5C275.0 95.0 271.3 84.5 262.0 75.2C251.7 65.0 236.2 60.2 216.5 61.3C205.2 62.0 197.4 64.1 182.3 70.6C163.3 78.9 157.7 78.8 137.1 69.8C112.2 59.0 105.2 57.0 92.2 57.0C75.5 57.0 62.9 61.8 52.7 72.2C41.5 83.6 36.1 96.2 33.9 115.9C32.1 132.3 34.2 146.7 44.6 188.7C57.9 242.7 71.1 268.4 84.6 266.8C87.3 266.5 88.4 264.8 98.8 244.8L110.2 223.0L146.3 223.0L182.5 223.0L192.2 242.3C197.5 252.9 203.1 263.1 204.6 264.9C211.1 272.6 218.4 274.0 226.1 269.1ZM78.6 255.4C68.8 245.3 57.8 213.1 46.0 159.6C38.6 126.2 40.6 102.5 52.2 85.3C60.7 72.6 72.9 66.0 89.1 65.2C101.3 64.7 109.8 66.7 127.3 74.5C144.0 81.9 149.8 83.8 157.5 84.6C165.3 85.4 171.4 84.0 184.5 78.5C199.9 71.9 206.7 70.0 216.5 69.3C233.8 68.2 246.9 72.0 255.9 80.9C263.7 88.4 266.1 94.8 266.8 109.1C267.4 122.3 265.1 132.3 258.4 145.9C247.2 168.7 227.9 179.4 195.5 180.7C187.7 181.0 178.2 180.8 174.2 180.2C161.0 178.3 160.8 179.5 170.5 198.9C174.6 207.2 178.0 214.2 178.0 214.5C178.0 214.8 163.8 215.0 146.4 215.0C121.1 215.0 114.9 214.7 115.2 213.7C115.4 213.0 127.8 188.5 142.8 159.2L170.1 106.0L178.0 103.6C189.6 99.9 198.0 98.7 208.8 99.2C230.5 100.3 243.4 111.0 243.3 128.0C243.2 142.8 233.5 154.2 216.0 159.8C205.3 163.3 196.5 164.2 175.8 164.1C157.3 164.0 156.0 164.2 155.0 165.9C153.8 168.3 154.6 170.7 157.0 171.5C160.1 172.5 196.2 172.2 203.6 171.1C219.7 168.7 234.5 161.9 241.9 153.4C246.4 148.3 249.7 141.2 251.0 133.8C254.5 114.0 242.3 97.6 220.3 92.4C210.6 90.1 192.5 91.0 180.5 94.3C163.1 99.2 167.9 92.7 136.3 154.2C90.6 243.2 83.9 256.4 83.1 257.9C82.5 258.9 81.4 258.2 78.6 255.4Z"/></svg>
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#sp">DR PÁEZ DENTAL GROUP · CARACAS · </textPath></text></svg><svg class="si" viewBox="27 51 253 226"><path fill="currentColor" fill-rule="evenodd" d="M226.1 269.1C234.0 264.1 241.8 250.6 248.0 231.4C251.8 219.4 251.9 216.3 248.4 215.4C247.0 215.0 245.4 215.2 244.9 215.7C244.4 216.2 242.9 220.5 241.5 225.2C235.0 247.5 224.8 264.0 217.3 264.0C215.8 264.0 213.6 262.8 211.8 260.8C209.3 258.1 175.0 191.5 175.0 189.3C175.0 188.8 180.5 188.7 187.2 188.8C216.8 189.7 236.9 183.1 252.6 167.5C259.5 160.7 261.5 158.0 265.8 149.0C272.3 135.7 275.0 124.7 275.0 111.5C275.0 95.0 271.3 84.5 262.0 75.2C251.7 65.0 236.2 60.2 216.5 61.3C205.2 62.0 197.4 64.1 182.3 70.6C163.3 78.9 157.7 78.8 137.1 69.8C112.2 59.0 105.2 57.0 92.2 57.0C75.5 57.0 62.9 61.8 52.7 72.2C41.5 83.6 36.1 96.2 33.9 115.9C32.1 132.3 34.2 146.7 44.6 188.7C57.9 242.7 71.1 268.4 84.6 266.8C87.3 266.5 88.4 264.8 98.8 244.8L110.2 223.0L146.3 223.0L182.5 223.0L192.2 242.3C197.5 252.9 203.1 263.1 204.6 264.9C211.1 272.6 218.4 274.0 226.1 269.1ZM78.6 255.4C68.8 245.3 57.8 213.1 46.0 159.6C38.6 126.2 40.6 102.5 52.2 85.3C60.7 72.6 72.9 66.0 89.1 65.2C101.3 64.7 109.8 66.7 127.3 74.5C144.0 81.9 149.8 83.8 157.5 84.6C165.3 85.4 171.4 84.0 184.5 78.5C199.9 71.9 206.7 70.0 216.5 69.3C233.8 68.2 246.9 72.0 255.9 80.9C263.7 88.4 266.1 94.8 266.8 109.1C267.4 122.3 265.1 132.3 258.4 145.9C247.2 168.7 227.9 179.4 195.5 180.7C187.7 181.0 178.2 180.8 174.2 180.2C161.0 178.3 160.8 179.5 170.5 198.9C174.6 207.2 178.0 214.2 178.0 214.5C178.0 214.8 163.8 215.0 146.4 215.0C121.1 215.0 114.9 214.7 115.2 213.7C115.4 213.0 127.8 188.5 142.8 159.2L170.1 106.0L178.0 103.6C189.6 99.9 198.0 98.7 208.8 99.2C230.5 100.3 243.4 111.0 243.3 128.0C243.2 142.8 233.5 154.2 216.0 159.8C205.3 163.3 196.5 164.2 175.8 164.1C157.3 164.0 156.0 164.2 155.0 165.9C153.8 168.3 154.6 170.7 157.0 171.5C160.1 172.5 196.2 172.2 203.6 171.1C219.7 168.7 234.5 161.9 241.9 153.4C246.4 148.3 249.7 141.2 251.0 133.8C254.5 114.0 242.3 97.6 220.3 92.4C210.6 90.1 192.5 91.0 180.5 94.3C163.1 99.2 167.9 92.7 136.3 154.2C90.6 243.2 83.9 256.4 83.1 257.9C82.5 258.9 81.4 258.2 78.6 255.4Z"/></svg></div>
+      <div class="vlab" aria-hidden="true">Odontología restauradora y estética</div>
       <div class="chip c1"><b>Biomimética</b>Preservamos tu diente natural</div>
       <div class="chip c2"><b>Odontología digital</b>Escáner intraoral</div>
       <picture><source srcset="img/adrian.webp" type="image/webp"><img class="doc" id="doc" src="img/adrian.png" alt="Dr. Adrián Páez" width="1000" height="1383" fetchpriority="high"></picture>
