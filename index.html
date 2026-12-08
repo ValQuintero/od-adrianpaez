@@ -609,7 +609,7 @@ mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tog(false)));
 // header, parallax, fab
 const hd=document.getElementById('hd'),doc=document.getElementById('doc'),fab=document.getElementById('fab');
 const bn=document.querySelector('.bigname');let tk=0;const prog=document.getElementById('prog'),vqf=document.getElementById('vqf'),ftr=document.querySelector('footer');let nearF=false;
-new IntersectionObserver(es=>{nearF=es[0].isIntersecting;vqf.classList.toggle('show',nearF);fab.classList.toggle('hide',nearF)},{rootMargin:'0px 0px -10% 0px'}).observe(ftr);
+let atB=false;const vqU=()=>vqf.classList.toggle('show',nearF&&!atB);new IntersectionObserver(es=>{nearF=es[0].isIntersecting;fab.classList.toggle('hide',nearF);vqU()},{rootMargin:'0px 0px -10% 0px'}).observe(ftr);new IntersectionObserver(es=>{atB=es[0].isIntersecting;vqU()}).observe(document.querySelector('.fbot'));
 setTimeout(()=>fab.classList.add('quiet'),9000);
 const cards=[...document.querySelectorAll('.sc')];cards.forEach((c,k)=>c.style.setProperty('--k',k));
 const stack=()=>{if(innerWidth>980){cards.forEach(c=>c.style.removeProperty('--sc'));return}cards.forEach((c,k)=>{const n=cards[k+1];if(!n)return;const d=n.getBoundingClientRect().top-c.getBoundingClientRect().top;const p=Math.max(0,Math.min(1,1-d/320));c.style.setProperty('--sc',(1-p*.06).toFixed(3))})};
