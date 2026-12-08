@@ -70,17 +70,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 .mbtn{display:none}
 /* menú móvil estilo Angeles */
 .scrim{position:fixed;inset:0;z-index:78;background:rgba(10,7,4,.35);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}.scrim.open{opacity:1;visibility:visible}
-.mnav{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,86vw);z-index:79;border-radius:26px;background:color-mix(in srgb,var(--bg) 58%,transparent);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);border:1px solid color-mix(in srgb,#fff 35%,transparent);box-shadow:0 30px 80px -30px rgba(20,12,4,.55),inset 0 1px 0 rgba(255,255,255,.35);display:flex;flex-direction:column;padding:88px 1.6rem 1.4rem;transform:translateX(calc(100% + 20px));transition:transform .6s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.mnav{position:fixed;top:88px;right:10px;max-height:calc(100dvh - 98px);width:min(340px,calc(100vw - 20px));z-index:79;border-radius:26px;background:color-mix(in srgb,var(--bg) 58%,transparent);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);border:1px solid color-mix(in srgb,#fff 35%,transparent);box-shadow:0 30px 80px -30px rgba(20,12,4,.55),inset 0 1px 0 rgba(255,255,255,.35);display:flex;flex-direction:column;padding:clamp(.6rem,2.2dvh,1.2rem) 1.4rem clamp(.8rem,2.2dvh,1.2rem);transform:translateX(calc(100% + 20px));transition:transform .6s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
 :root[data-ap=dark] .mnav{border-color:rgba(255,255,255,.1);box-shadow:0 30px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.08)}
 .mnav.open{transform:none}
 .mnav ol{list-style:none}
 .mnav li{border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
-.mnav ol a{display:flex;align-items:baseline;gap:.9rem;padding:.7rem 0;font-family:var(--serif);font-size:1.75rem;transform:translateX(30px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.mnav ol a{display:flex;align-items:baseline;gap:.8rem;padding:clamp(.35rem,1.35dvh,.7rem) 0;font-family:var(--serif);font-size:clamp(1.15rem,3.3dvh,1.55rem);line-height:1.15;transform:translateX(30px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .mnav ol a small{font-family:var(--sans);font-size:.72rem;color:var(--brand);letter-spacing:.1em}
 .mnav.open ol a{transform:none;opacity:1}
 .mnav.open ol li:nth-child(1) a{transition-delay:.12s}.mnav.open ol li:nth-child(2) a{transition-delay:.17s}.mnav.open ol li:nth-child(3) a{transition-delay:0.22s}.mnav.open ol li:nth-child(4) a{transition-delay:0.27s}.mnav.open ol li:nth-child(5) a{transition-delay:0.32s}.mnav.open ol li:nth-child(6) a{transition-delay:0.37s}.mnav.open ol li:nth-child(7) a{transition-delay:0.42s}
-.mnav .btn{margin-top:1.6rem;justify-content:center}
-.mnav .mi{margin-top:1.4rem;font-size:.85rem;color:var(--soft)}
+.mnav .btn{margin-top:clamp(.8rem,2.4dvh,1.4rem);justify-content:center;min-height:46px;padding:.75rem 1.2rem}
+.mnav .mi{margin:.7rem 0 .9rem;font-size:.78rem;color:var(--soft);text-align:center}
 @media(max-width:1000px){.links,.act .btn{display:none}.mbtn{display:grid}.brand .wm{width:128px}}
 </style>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -113,7 +113,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <li><a href="#contacto"><small>07</small>Contacto</a></li>
   </ol>
   <a class="btn btn-s" href="https://wa.me/584142250922" target="_blank" rel="noopener">Agendar por WhatsApp</a>
-  <p class="mi">Las Mercedes, Caracas · Lun a Sáb, 8:00 a 19:00</p>
+  <p class="mi">Las Mercedes, Caracas · Lun a Sáb 8:00–19:00</p>
   <a class="vq vq-m" href="https://vq.moveup.digital/" target="_blank" rel="noopener"><span>Powered by</span><img src="https://angelesuribeq.vercel.app/vq-ink.png" alt="VQ Agency" width="22" height="22"></a>
 </div>
 
@@ -507,7 +507,7 @@ details p{color:var(--soft);margin-top:.8rem;max-width:62ch}
 .vq{display:inline-flex;align-items:center;gap:.5rem;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:inherit;opacity:.85;transition:opacity .3s}.vq:hover{opacity:1}
 .vq img{width:22px;height:22px;object-fit:contain}
 footer .vq img,.vq-m img{filter:invert(1) brightness(1.6)}
-.vq-m{margin-top:auto;align-self:center;padding:.55rem 1rem;border-radius:999px;background:color-mix(in srgb,var(--paper) 45%,transparent);border:1px solid color-mix(in srgb,#fff 30%,transparent);color:var(--soft)}:root[data-ap=light] .vq-m img{filter:none}
+.vq-m{margin-top:.2rem;align-self:center;padding:.45rem .9rem;font-size:.6rem;border-radius:999px;background:color-mix(in srgb,var(--paper) 45%,transparent);border:1px solid color-mix(in srgb,#fff 30%,transparent);color:var(--soft)}:root[data-ap=light] .vq-m img{filter:none}
 .vq-f{position:fixed;left:50%;bottom:16px;z-index:65;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);color:var(--ink);border:1px solid color-mix(in srgb,#fff 35%,transparent);border-radius:999px;padding:.55rem 1rem;box-shadow:0 14px 30px -18px rgba(0,0,0,.4);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .vq-f.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}:root[data-ap=dark] .vq-f img{filter:invert(1) brightness(1.6)}
 .fab{position:fixed;right:1rem;bottom:1rem;z-index:70;display:flex;align-items:center;gap:.7rem;opacity:0;transform:translateY(24px) scale(.9);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
